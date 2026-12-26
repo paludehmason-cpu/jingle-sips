@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b16">
+  <meta name="description" content="Jingle Sips is a festive pass-and-play drinking game for 2 to 8 players. Draw cards, take dares, answer Christmas quizzes, swap scores, and see who lands on the Nice List.">
+  <title>Jingle Sips — A Very Merry Drinking Game</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="snow" id="snow"></div>
+    <svg class="treeline" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <defs>
+        <path id="pine" d="M0 0L-42 70H-22L-62 140H-34L-86 220H86L34 140H62L22 70H42Z"/>
+      </defs>
+      <g fill="#0C2A20" opacity=".62">
+        <use href="#pine" transform="translate(30 110) scale(.65)"/>
+        <use href="#pine" transform="translate(150 70) scale(.85)"/>
+        <use href="#pine" transform="translate(280 100) scale(.7)"/>
+        <use href="#pine" transform="translate(420 60) scale(.9)"/>
+        <use href="#pine" transform="translate(560 10) scale(1.05)"/>
+        <use href="#pine" transform="translate(720 80) scale(.8)"/>
+        <use href="#pine" transform="translate(850 55) scale(.9)"/>
+        <use href="#pine" transform="translate(1000 95) scale(.72)"/>
+        <use href="#pine" transform="translate(1120 40) scale(1)"/>
+        <use href="#pine" transform="translate(1260 85) scale(.78)"/>
+        <use href="#pine" transform="translate(1380 50) scale(.95)"/>
+      </g>
+      <g fill="#05130F" opacity=".92">
+        <use href="#pine" transform="translate(80 150) scale(.55)"/>
+        <use href="#pine" transform="translate(220 140) scale(.6)"/>
+        <use href="#pine" transform="translate(350 160) scale(.5)"/>
+        <use href="#pine" transform="translate(500 140) scale(.62)"/>
+        <use href="#pine" transform="translate(650 160) scale(.52)"/>
+        <use href="#pine" transform="translate(800 135) scale(.65)"/>
+        <use href="#pine" transform="translate(950 155) scale(.55)"/>
+        <use href="#pine" transform="translate(1080 130) scale(.66)"/>
+        <use href="#pine" transform="translate(1220 155) scale(.55)"/>
+        <use href="#pine" transform="translate(1360 140) scale(.6)"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="app">
+    <header class="site-header">
+      <div class="brand" aria-label="Jingle Sips">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="21" fill="#F2C15C"/>
+          <circle cx="22" cy="22" r="17.5" fill="none" stroke="#0B231C" stroke-opacity=".28" stroke-width="1.2" stroke-dasharray="2 3"/>
+          <path d="M12 17h20c-.8 7-4.6 11-10 11s-9.2-4-10-11Z" fill="#0B231C"/>
+          <path d="M22 28v6m-6.5 0h13" fill="none" stroke="#0B231C" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M29 10l1.2 3.2 3.3 1.3-3.3 1.3L29 19l-1.2-3.2-3.3-1.3 3.3-1.3L29 10Z" fill="#FFF7E8"/>
+        </svg>
+        <span class="brand-name">Jingle <em>Sips</em></span>
+      </div>
+      <div class="header-actions">
+        <span class="age-pill">18+</span>
+        <button type="button" class="icon-btn" id="sound-toggle" aria-label="Sound and music" aria-pressed="true" title="Mute sound and music">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- SETUP -->
+      <section id="setup-view" class="view setup-view is-active" aria-labelledby="hero-title">
+        <div class="setup-layout">
+          <div class="hero">
+            <p class="hero-eyebrow"><span class="hero-eyebrow-star" aria-hidden="true">✦</span> A very merry drinking game</p>
+            <h1 class="hero-title" id="hero-title">
+              <span>Eat, drink,</span>
+              <span>&amp; be <em>merry.</em></span>
+            </h1>
+            <p class="hero-lede">One phone. Your favorite people. A deck of cheeky Christmas prompts, dares, quizzes and party twists that decide who sips next.</p>
+            <div class="hero-stats" role="list" aria-label="Game facts">
+              <div class="stat" role="listitem"><strong>2–8</strong><span>players</span></div>
+              <div class="stat" role="listitem"><strong>~10</strong><span>minutes</span></div>
+              <div class="stat" role="listitem"><strong id="card-count">115</strong><span>cheeky cards</span></div>
+            </div>
+          </div>
+
+          <div class="setup-panel">
+            <div class="panel-badge" aria-hidden="true"><span>Naughty<br><em>or nice?</em></span></div>
+            <div class="panel-card">
+              <p class="step-label">Set the table</p>
+              <h2 class="panel-title" id="setup-title" tabindex="-1">Who's playing?</h2>
+              <p class="panel-intro">Add your merry crew. You only need one phone to play.</p>
+
+              <form id="setup-form" novalidate>
+                <div class="player-inputs" id="player-inputs"></div>
+                <button type="button" class="add-player" id="add-player">
+                  <span class="add-player-icon" aria-hidden="true">+</span>
+                  <span id="add-player-label">Add another player</span>
+                </button>
+                <p class="form-error" id="setup-error" role="alert" hidden></p>
+
+                <fieldset class="rounds-field">
+                  <legend>Party length</legend>
+                  <div class="round-options">
+                    <label class="round-choice">
+                      <input type="radio" name="rounds" value="8">
+                      <span class="round-option"><strong>Quick</strong><span>8 turns</span></span>
+                    </label>
+                    <label class="round-choice">
+                      <input type="radio" name="rounds" value="16" checked>
+                      <span class="round-option"><strong>Classic</strong><span>16 turns</span></span>
+                    </label>
+                    <label class="round-choice">
+                      <input type="radio" name="rounds" value="24">
+                      <span class="round-option"><strong>Party</strong><span>24 turns</span></span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary btn-large">
+                  Deal the first card
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </form>
+
+              <p class="panel-foot">Sip whatever you like — mocktails count. 18+ only, and please drink responsibly.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME -->
+      <section id="game-view" class="view game-view" aria-labelledby="game-title" aria-hidden="true">
+        <div class="game-top">
+          <div class="game-heading">
+            <p class="eyebrow game-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Turn <span id="turn-current">1</span> of <span id="turn-total">16</span></p>
+            <h2 class="game-title" id="game-title"><span id="active-name">Player 1</span>, you&rsquo;re up.</h2>
+          </div>
+          <div class="turn-progress">
+            <div class="progress-label"><span>Party progress</span><span id="progress-copy">0%</span></div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-label="Party progress" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-grid">
+          <aside class="scoreboard" aria-label="Scoreboard">
+            <div class="score-head"><span class="eyebrow">The crew</span><span class="score-legend">Sips</span></div>
+            <div class="status-row" id="status-row" hidden>
+              <span class="status-chip status-chip--violet" id="direction-chip" hidden>Order reversed</span>
+              <span class="status-chip status-chip--rose" id="double-chip" hidden>Next sips &times;2</span>
+            </div>
+            <ul class="score-list" id="score-list"></ul>
+            <div class="rule-box" id="rule-box" hidden>
+              <span class="rule-box-label">House rule</span>
+              <p id="rule-text"></p>
+            </div>
+            <p class="score-hint">Fewest sips takes the Nice List.</p>
+          </aside>
+
+          <div class="table-area">
+            <div class="card-shell" id="card-shell"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="results-view" class="view results-view" aria-labelledby="results-title" aria-hidden="true">
+        <div class="results-card">
+          <div class="results-top">
+            <p class="eyebrow results-eyebrow"><span class="hero-eyebrow-star" aria-hidden="true">✦</span> That&rsquo;s a wrap</p>
+            <h2 class="results-title" id="results-title" tabindex="-1">The lists are in.</h2>
+            <p class="results-sub" id="results-sub"></p>
+          </div>
+
+          <div class="result-lists" id="result-lists"></div>
+
+          <div class="standings">
+            <div class="standings-head"><span>The final tally</span><span>Sips</span></div>
+            <ol class="standings-list" id="standings-list"></ol>
+          </div>
+
+          <div class="results-actions">
+            <button type="button" class="btn btn-primary" id="play-again">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 7.5A6.2 6.2 0 1 0 16 12M15.5 3.5v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Play again
+            </button>
+            <button type="button" class="btn btn-secondary" id="edit-players">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="6.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2 16.5c0-3 2.2-4.8 5-4.8s5 1.8 5 4.8M13.5 4.5a2.6 2.6 0 0 1 0 5M14.5 12.2c2 .5 3.5 2 3.5 4.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              Edit players
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Please sip responsibly. 18+ only. Alcohol is optional.</span>
+      <span class="footer-mark">Jingle Sips <span aria-hidden="true">✦</span> Made for merry nights</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" aria-hidden="true"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <p class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></p>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
